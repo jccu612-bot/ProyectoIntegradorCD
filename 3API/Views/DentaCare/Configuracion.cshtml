@@ -1,0 +1,41 @@
+@model _3API.Models.InfoClinica
+@{
+    ViewBag.Title = "Configuración";
+}
+
+<h1 class="fw-bold h3 mb-4">Configuración</h1>
+
+@if (ViewBag.Guardado == true)
+{
+    <div class="alert alert-success small"><i class="bi bi-check-circle"></i> Los cambios se guardaron correctamente.</div>
+}
+
+<div class="dc-card p-4" style="max-width:560px;">
+    <h2 class="small fw-semibold text-uppercase text-muted mb-3" style="font-size:.75rem;">Datos de la clínica</h2>
+
+    @using (Html.BeginForm("Configuracion", "DentaCare", FormMethod.Post))
+    {
+        <div class="mb-3">
+            <label class="form-label small fw-semibold">Nombre de la clínica</label>
+            <input type="text" name="nombreClinica" class="form-control" value="@Model.Nombre" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label small fw-semibold">Dirección</label>
+            <input type="text" name="direccion" class="form-control" value="@Model.Direccion" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label small fw-semibold">Teléfono</label>
+            <input type="text" name="telefono" class="form-control" value="@Model.Telefono" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label small fw-semibold">Correo</label>
+            <input type="email" name="email" class="form-control" value="@Model.Email" required />
+        </div>
+        <div class="mb-4">
+            <label class="form-label small fw-semibold">Horario de atención</label>
+            <input type="text" name="horario" class="form-control" value="@Model.Horario" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary-dc fw-semibold">Guardar cambios</button>
+    }
+</div>

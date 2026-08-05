@@ -1,0 +1,448 @@
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --secondary: #eff6ff;
+    --accent: #7c3aed;
+    --background: #f4f6fb;
+    --foreground: #1a2340;
+    --muted: #64748b;
+    --border-color: rgba(37, 99, 235, 0.12);
+    --danger: #dc2626;
+    --success: #16a34a;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: "Segoe UI", "Nunito", Arial, sans-serif;
+}
+
+/* ---------- Layout con menú lateral + barra superior ---------- */
+.dc-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.dc-sidebar {
+    width: 250px;
+    background: #ffffff;
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.dc-sidebar-brand {
+    padding: 1.25rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.dc-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: .75rem;
+    background: var(--primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.dc-sidebar-nav {
+    flex: 1;
+    padding: 1rem;
+}
+
+.dc-sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .6rem .75rem;
+    border-radius: .6rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: .9rem;
+    margin-bottom: .2rem;
+}
+
+.dc-sidebar-nav a:hover {
+    background: #f1f4fb;
+    color: var(--foreground);
+}
+
+.dc-sidebar-nav a.active {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+}
+
+.dc-sidebar-footer {
+    padding: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.dc-user-mini {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .4rem .3rem;
+    margin-bottom: .4rem;
+}
+
+.dc-sidebar-footer a {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .6rem .75rem;
+    border-radius: .6rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: .9rem;
+}
+
+.dc-sidebar-footer a:hover {
+    background: #fef2f2;
+    color: var(--danger);
+}
+
+.dc-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.dc-topbar {
+    height: 60px;
+    flex-shrink: 0;
+    background: #fff;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.75rem;
+}
+
+.dc-content {
+    flex: 1;
+    padding: 1.75rem;
+    max-width: 1100px;
+    width: 100%;
+}
+
+/* ---------- Tarjetas ---------- */
+.dc-card {
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.dc-stat-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: .6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dc-quick-action {
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    padding: 1.1rem;
+    text-align: center;
+    text-decoration: none;
+    color: var(--foreground);
+    display: block;
+    transition: all .15s ease;
+}
+
+.dc-quick-action:hover {
+    box-shadow: 0 4px 10px rgba(16,24,40,.08);
+    transform: translateY(-2px);
+    color: var(--foreground);
+}
+
+.dc-quick-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto .6rem auto;
+    font-size: 1.3rem;
+}
+
+.dc-urgent-card {
+    background: #fef2f2;
+    border: 1px solid rgba(220,38,38,.25);
+    border-radius: 1rem;
+    padding: 1.1rem 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    text-decoration: none;
+    color: inherit;
+}
+
+.dc-urgent-card:hover {
+    color: inherit;
+    box-shadow: 0 4px 10px rgba(220,38,38,.08);
+}
+
+.btn-primary-dc {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+
+.btn-primary-dc:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+    color: #fff;
+}
+
+.btn-outline-primary-dc {
+    background: #fff;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+}
+
+.btn-outline-primary-dc:hover {
+    background: var(--secondary);
+    color: var(--primary-dark);
+}
+
+.badge-soft-primary {
+    background: var(--secondary);
+    color: var(--primary-dark);
+}
+
+/* ---------- Pantallas de acceso (Inicio, Login, Registro, Paciente) ---------- */
+.dc-auth-bg {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 1rem;
+    background: linear-gradient(135deg, #1d4ed8, #2563eb 45%, #38bdf8);
+    position: relative;
+    overflow: hidden;
+}
+
+.dc-auth-bg::before,
+.dc-auth-bg::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,.08);
+}
+
+.dc-auth-bg::before {
+    width: 420px;
+    height: 420px;
+    top: -160px;
+    left: -160px;
+}
+
+.dc-auth-bg::after {
+    width: 320px;
+    height: 320px;
+    bottom: -140px;
+    right: -120px;
+}
+
+.dc-auth-brand {
+    position: relative;
+    text-align: center;
+    color: #fff;
+    margin-bottom: 1.75rem;
+}
+
+.dc-auth-brand .dc-logo {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+    background: rgba(255,255,255,.18);
+    margin: 0 auto .9rem auto;
+}
+
+.dc-auth-brand h1 {
+    font-weight: 800;
+    font-size: 1.6rem;
+    margin-bottom: .15rem;
+}
+
+.dc-auth-brand p {
+    opacity: .85;
+    font-size: .9rem;
+    margin: 0;
+}
+
+.dc-auth-card {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    background: #fff;
+    border-radius: 1.25rem;
+    box-shadow: 0 20px 45px rgba(15,30,80,.25);
+    padding: 2.25rem;
+}
+
+.dc-auth-choice {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    padding: 1.4rem 1rem;
+    text-align: center;
+    transition: all .15s ease;
+    height: 100%;
+}
+
+.dc-auth-choice:hover {
+    border-color: var(--primary);
+    box-shadow: 0 6px 16px rgba(37,99,235,.12);
+    color: inherit;
+    transform: translateY(-2px);
+}
+
+.dc-auth-choice-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto .75rem auto;
+    font-size: 1.4rem;
+}
+
+.dc-back-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.85);
+    color: var(--foreground);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    border: 1px solid var(--border-color);
+}
+
+.dc-back-btn:hover {
+    background: #fff;
+    color: var(--foreground);
+}
+
+.dc-auth-footer {
+    position: relative;
+    color: rgba(255,255,255,.75);
+    font-size: .8rem;
+    margin-top: 1.75rem;
+    text-align: center;
+}
+
+.dc-demo-pill {
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.25);
+    color: #fff;
+    border-radius: 2rem;
+    padding: .45rem 1rem;
+    font-size: .8rem;
+    display: inline-block;
+}
+
+.dc-demo-pill code {
+    color: #fff;
+    background: rgba(255,255,255,.2);
+    padding: .1rem .4rem;
+    border-radius: .35rem;
+}
+
+.dc-input-icon {
+    position: relative;
+}
+
+.dc-input-icon i.bi-envelope,
+.dc-input-icon i.bi-lock {
+    position: absolute;
+    left: .8rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+}
+
+.dc-input-icon .form-control {
+    padding-left: 2.3rem;
+}
+
+.dc-toggle-pass {
+    position: absolute;
+    right: .8rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+/* ---------- Tablas y listas ---------- */
+.table-dc thead th {
+    font-size: .75rem;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.avatar-dc {
+    width: 42px;
+    height: 42px;
+    border-radius: .7rem;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+}
+
+.dc-list-row {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    padding: .75rem 1rem;
+    border-radius: .75rem;
+    text-decoration: none;
+    color: inherit;
+}
+
+.dc-list-row + .dc-list-row {
+    border-top: 1px solid var(--border-color);
+}
+
+.dc-list-row:hover {
+    background: #f7f9fd;
+}
+
+.dc-list-row.selected {
+    background: #f2edfd;
+    border-left: 3px solid var(--accent);
+}
+
+.dc-mini-card {
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    padding: 1rem;
+    text-align: center;
+}

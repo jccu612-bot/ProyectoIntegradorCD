@@ -1,0 +1,81 @@
+@using _3API.Models
+@{
+    ViewBag.Title = "Dashboard";
+    var proximaCita = ViewBag.ProximaCita as Cita;
+    string nombreUsuario = Session["UsuarioNombre"] as string;
+}
+
+<h1 class="fw-bold h3 mb-1">Hola, @nombreUsuario </h1>
+<p class="text-muted mb-4">@ViewBag.FechaHoy</p>
+
+<div class="row row-cols-2 row-cols-md-4 g-3 mb-4">
+    <div class="col">
+        <a href="@Url.Action("NuevaCita", "DentaCare")" class="dc-quick-action">
+            <div class="dc-quick-icon" style="background:var(--secondary); color:var(--primary);">
+                <i class="bi bi-calendar-plus"></i>
+            </div>
+            <div class="fw-semibold small">Nueva Cita</div>
+        </a>
+    </div>
+    <div class="col">
+        <a href="@Url.Action("NuevoPaciente", "DentaCare")" class="dc-quick-action">
+            <div class="dc-quick-icon" style="background:#e6faf3; color:#0d9d6f;">
+                <i class="bi bi-person-plus"></i>
+            </div>
+            <div class="fw-semibold small">Nuevo Paciente</div>
+        </a>
+    </div>
+    <div class="col">
+        <a href="@Url.Action("Pacientes", "DentaCare")" class="dc-quick-action">
+            <div class="dc-quick-icon" style="background:#f2edfd; color:var(--accent);">
+                <i class="bi bi-people"></i>
+            </div>
+            <div class="fw-semibold small">Ver Pacientes</div>
+        </a>
+    </div>
+    <div class="col">
+        <a href="@Url.Action("Doctores", "DentaCare")" class="dc-quick-action">
+            <div class="dc-quick-icon" style="background:#fff1e6; color:#c2540a;">
+                <i class="bi bi-person-badge"></i>
+            </div>
+            <div class="fw-semibold small">Ver Doctores</div>
+        </a>
+    </div>
+</div>
+
+<div class="dc-card p-4 mb-3">
+    <div class="d-flex align-items-center gap-2 mb-3">
+        <i class="bi bi-clock text-primary"></i>
+        <h2 class="fw-semibold small mb-0">Próxima Cita</h2>
+    </div>
+
+    @if (proximaCita != null)
+    {
+        <div class="d-flex align-items-center gap-3">
+            <img src="@proximaCita.FotoPaciente" class="avatar-dc" style="width:56px;height:56px;" alt="@proximaCita.Paciente" />
+            <div class="flex-grow-1">
+                <div><span class="text-muted small">Paciente: </span><span class="fw-semibold small">@proximaCita.Paciente</span></div>
+                <div><span class="text-muted small">Hora: </span><span class="badge badge-soft-primary">@proximaCita.Hora hrs</span></div>
+                <div><span class="text-muted small">Tipo: </span><span class="small">@proximaCita.Tipo</span></div>
+            </div>
+            <a href="@Url.Action("Citas", "DentaCare")" class="btn btn-primary-dc btn-sm fw-semibold">Ver detalle</a>
+        </div>
+    }
+    else
+    {
+        <p class="text-muted text-center py-3 mb-0">No hay citas programadas</p>
+    }
+</div>
+
+<a href="@Url.Action("NuevaCita", "DentaCare", new { urgencia = true })" class="dc-urgent-card">
+    <div class="d-flex align-items-center gap-3">
+        <div class="dc-stat-icon" style="background:#fee2e2; color:var(--danger);">
+            <i class="bi bi-exclamation-triangle"></i>
+        </div>
+        <div>
+            <div class="fw-semibold small text-danger">Atender Urgencia</div>
+            <div class="text-muted small">Registrar una cita de emergencia inmediata</div>
+        </div>
+    </div>
+    <span class="badge" style="background:#fff; color:var(--danger); border:1px solid var(--danger);">Urgente</span>
+</a>

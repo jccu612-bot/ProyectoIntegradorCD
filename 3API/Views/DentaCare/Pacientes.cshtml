@@ -1,0 +1,62 @@
+@model List<_3API.Models.Paciente>
+@{
+    ViewBag.Title = "Pacientes";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="fw-bold h3 mb-0">Lista de Pacientes</h1>
+    <a href="@Url.Action("NuevoPaciente", "DentaCare")" class="btn btn-primary-dc fw-semibold">
+        <i class="bi bi-person-plus"></i> Agregar Nuevo Paciente
+    </a>
+</div>
+
+<div class="mb-3">
+    <input type="text" id="buscadorPacientes" class="form-control" placeholder="Buscar por nombre, teléfono o ID...">
+</div>
+
+<div class="dc-card mb-4">
+    <div class="d-flex justify-content-between align-items-center px-3 pt-3">
+        <span class="small text-muted text-uppercase fw-semibold" style="font-size:.72rem;">Registros recientes</span>
+        <span class="small text-muted">@Model.Count pacientes</span>
+    </div>
+    <div class="p-2" id="listaPacientes">
+        @foreach (var p in Model)
+        {
+            <div class="dc-list-row fila-paciente" data-texto="@p.Nombre.ToLower() @p.Telefono @p.Id.ToLower()">
+                <img src="@p.Foto" class="avatar-dc" alt="@p.Nombre" />
+                <div class="flex-grow-1">
+                    <div class="fw-semibold small">@p.Nombre</div>
+                    <div class="text-muted small">@p.Id</div>
+                </div>
+                <div class="text-muted small text-end">
+                    <div><i class="bi bi-telephone"></i> @p.Telefono</div>
+                    <div><i class="bi bi-calendar3"></i> @p.UltimaVisita</div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<h3 class="small text-muted text-uppercase fw-semibold mb-2" style="font-size:.72rem;">Todos los pacientes</h3>
+<div class="row row-cols-2 row-cols-md-4 g-3">
+    @foreach (var p in Model)
+    {
+        <div class="col fila-paciente" data-texto="@p.Nombre.ToLower() @p.Telefono @p.Id.ToLower()">
+            <div class="dc-mini-card">
+                <img src="@p.Foto" class="avatar-dc mb-2" style="width:56px;height:56px;border-radius:50%;" alt="@p.Nombre" />
+                <div class="fw-semibold small">@p.Nombre</div>
+                <div class="text-muted small">@p.Id</div>
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    document.getElementById("buscadorPacientes").addEventListener("input", function () {
+        var texto = this.value.toLowerCase();
+        document.querySelectorAll(".fila-paciente").forEach(function (fila) {
+            var coincide = fila.getAttribute("data-texto").indexOf(texto) !== -1;
+            fila.style.display = coincide ? "" : "none";
+        });
+    });
+</script>

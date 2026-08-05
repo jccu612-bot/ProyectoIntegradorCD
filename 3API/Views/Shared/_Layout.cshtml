@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title - Clínica Dental</title>
+    <link href="@Url.Content("~/Content/bootstrap.min.css")" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/site.css")?v=@DateTime.Now.Ticks" rel="stylesheet" /></head>
+<body>
+    @{
+        string accion = ViewContext.RouteData.Values["action"].ToString();
+        string usuario = Session["UsuarioNombre"] as string;
+        string rol = Session["UsuarioRol"] as string;
+    }
+
+    @if (usuario != null)
+    {
+        <div class="dc-wrapper">
+            <aside class="dc-sidebar">
+                <div class="dc-sidebar-brand">
+                    <div class="dc-logo"><i class="bi bi-heart-pulse"></i></div>
+                    <div>
+                        <div class="fw-semibold" style="font-size:.9rem;">Clinica Dental</div>
+                    </div>
+                </div>
+                <nav class="dc-sidebar-nav">
+                    <a href="@Url.Action("Dashboard", "DentaCare")" class="@(accion == "Dashboard" ? "active" : "")">
+                        <i class="bi bi-grid-1x2"></i> Dashboard
+                    </a>
+                    <a href="@Url.Action("Pacientes", "DentaCare")" class="@(accion == "Pacientes" || accion == "NuevoPaciente" ? "active" : "")">
+                        <i class="bi bi-people"></i> Pacientes
+                    </a>
+                    <a href="@Url.Action("Citas", "DentaCare")" class="@(accion == "Citas" || accion == "NuevaCita" ? "active" : "")">
+                        <i class="bi bi-calendar3"></i> Citas
+                    </a>
+                    <a href="@Url.Action("Doctores", "DentaCare")" class="@(accion == "Doctores" ? "active" : "")">
+                        <i class="bi bi-person-badge"></i> Doctores
+                    </a>
+                    <a href="@Url.Action("Ubicacion", "DentaCare")" class="@(accion == "Ubicacion" ? "active" : "")">
+                        <i class="bi bi-geo-alt"></i> Ubicación
+                    </a>
+                    <a href="@Url.Action("Configuracion", "DentaCare")" class="@(accion == "Configuracion" ? "active" : "")">
+                        <i class="bi bi-gear"></i> Configuración
+                    </a>
+                </nav>
+                <div class="dc-sidebar-footer">
+                    <div class="dc-user-mini">
+                        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=64&h=64&fit=crop&auto=format" class="avatar-dc" style="width:34px;height:34px;" alt="@usuario" />
+                        <div>
+                            <div class="fw-semibold" style="font-size:.82rem;">@usuario</div>
+                            <div class="text-muted" style="font-size:.72rem;">@rol</div>
+                        </div>
+                    </div>
+                    <a href="@Url.Action("Salir", "DentaCare")">
+                        <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+                    </a>
+                </div>
+            </aside>
+
+            <div class="dc-main">
+                <header class="dc-topbar">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="dc-logo" style="width:28px;height:28px;font-size:.9rem;"><i class="bi bi-heart-pulse"></i></div>
+                        <span class="fw-semibold">Clinica Dental</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="text-end">
+                            <div class="fw-semibold" style="font-size:.82rem;">@usuario</div>
+                            <div class="text-muted" style="font-size:.72rem;">@rol</div>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=64&h=64&fit=crop&auto=format" class="avatar-dc" style="width:38px;height:38px;" alt="@usuario" />
+                    </div>
+                </header>
+
+                <main class="dc-content">
+                    @RenderBody()
+                </main>
+            </div>
+        </div>
+    }
+    else
+    {
+        @RenderBody()
+    }
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

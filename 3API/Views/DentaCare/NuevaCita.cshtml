@@ -1,0 +1,92 @@
+@using _3API.Models
+@{
+    ViewBag.Title = "Nueva Cita";
+    var pacientes = ViewBag.Pacientes as List<Paciente>;
+    var doctores = ViewBag.Doctores as List<Doctor>;
+    bool esUrgencia = ViewBag.EsUrgencia;
+}
+
+<div class="d-flex align-items-center gap-2 mb-4">
+    <a href="@Url.Action("Citas", "DentaCare")" class="dc-back-btn"><i class="bi bi-arrow-left"></i></a>
+    <h1 class="fw-bold h3 mb-0">Nueva Cita</h1>
+</div>
+
+@if (esUrgencia)
+{
+    <div class="alert alert-danger small mb-3"><i class="bi bi-exclamation-triangle"></i> Estás registrando una cita de urgencia.</div>
+}
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger small mb-3"><i class="bi bi-exclamation-triangle"></i> @ViewBag.Error</div>
+}
+
+<div class="dc-card p-4" style="max-width:560px;">
+    @using (Html.BeginForm("NuevaCita", "DentaCare", FormMethod.Post))
+    {
+        <div class="mb-3">
+            <label class="form-label small fw-semibold">Paciente</label>
+            <select name="paciente" class="form-select" required>
+                <option value="">Selecciona un paciente</option>
+                @foreach (var p in pacientes)
+                {
+                    <option value="@p.Nombre" selected="@(Request.Form["paciente"] == p.Nombre)">@p.Nombre (@p.Id)</option>
+                }
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label small fw-semibold">Doctor</label>
+            <select name="doctor" class="form-select" required>
+                <option value="">Selecciona un doctor</option>
+                @foreach (var d in doctores)
+                {
+                    <option value="@d.Nombre" selected="@(Request.Form["doctor"] == d.Nombre)">@d.Nombre - @d.Especialidad</option>
+                }
+            </select>
+        </div>
+        <div class="row g-3 mb-3">
+            <div class="col-6">
+                <label class="form-label small fw-semibold">Fecha</label>
+                <input type="date" name="fecha" class="form-control" value="@(Request.Form["fecha"] ?? "2026-06-12")" required />
+            </div>
+            <div class="col-6">
+                <label class="form-label small fw-semibold">Hora</label>
+                <input type="time" name="hora" class="form-control" value="@Request.Form["hora"]" required />
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label small fw-semibold">Duración estimada</label>
+            <select name="duracion" class="form-select">
+                @{
+                    var duracionActual = Request.Form["duracion"];
+                    if (string.IsNullOrEmpty(duracionActual))
+                    {
+                        duracionActual = "30";
+                    }
+                }
+                <option value="15" selected="@(duracionActual == "15")">15 minutos</option>
+                <option value="30" selected="@(duracionActual == "30")">30 minutos</option>
+                <option value="45" selected="@(duracionActual == "45")">45 minutos</option>
+                <option value="60" selected="@(duracionActual == "60")">1 hora</option>
+                <option value="90" selected="@(duracionActual == "90")">1 hora 30 min</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label small fw-semibold">Tipo de consulta</label>
+            <input type="text" name="tipo" class="form-control" placeholder="Ej. Limpieza dental" value="@Request.Form["tipo"]" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label small fw-semibold">Notas (opcional)</label>
+            <textarea name="notas" class="form-control" rows="2">@Request.Form["notas"]</textarea>
+        </div>
+        <div class="form-check mb-4">
+            <input type="checkbox" class="form-check-input" name="esUrgencia" value="true" id="chkUrgencia" @(esUrgencia ? "checked" : "") />
+            <label class="form-check-label small" for="chkUrgencia">Es una urgencia</label>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary-dc fw-semibold flex-grow-1">Agendar Cita</button>
+            <a href="@Url.Action("Citas", "DentaCare")" class="btn btn-outline-primary-dc fw-semibold">Cancelar</a>
+        </div>
+    }
+</div>

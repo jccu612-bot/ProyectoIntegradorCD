@@ -1,0 +1,78 @@
+@{
+    ViewBag.Title = "Iniciar sesión";
+}
+
+<div class="dc-auth-bg">
+    <div class="dc-auth-brand">
+        <div class="dc-logo"><i class="bi bi-heart-pulse"></i></div>
+        <h1>Clinica Dental</h1>
+        <p>Sistema de Gestión de Citas</p>
+    </div>
+
+    <div>
+        <a href="@Url.Action("Inicio", "DentaCare")" class="dc-back-btn mb-2 d-inline-flex">
+            <i class="bi bi-arrow-left"></i>
+        </a>
+    </div>
+
+    <div class="dc-auth-card">
+        <div class="d-flex justify-content-between align-items-start mb-4">
+            <div>
+                <h2 class="h5 fw-bold mb-1">Acceso para Doctores</h2>
+                <p class="text-muted small mb-0">Panel administrativo</p>
+            </div>
+            <div class="dc-quick-icon" style="width:38px;height:38px;background:var(--secondary); color:var(--primary); margin:0;">
+                <i class="bi bi-shield-check"></i>
+            </div>
+        </div>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger py-2 small">@ViewBag.Error</div>
+        }
+
+        @using (Html.BeginForm("Login", "DentaCare", FormMethod.Post))
+        {
+            <div class="mb-3">
+                <label class="form-label small text-uppercase fw-semibold" style="font-size:.72rem; letter-spacing:.03em;">Correo electrónico</label>
+                <div class="dc-input-icon">
+                    <i class="bi bi-envelope"></i>
+                    <input type="email" name="correo" class="form-control" placeholder="doctor@clinica.mx" required />
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label small text-uppercase fw-semibold" style="font-size:.72rem; letter-spacing:.03em;">Contraseña</label>
+                <div class="dc-input-icon">
+                    <i class="bi bi-lock"></i>
+                    <input type="password" name="contrasena" id="campoContrasena" class="form-control" placeholder="••••" required />
+                    <button type="button" class="dc-toggle-pass" onclick="mostrarContrasena()">
+                        <i class="bi bi-eye" id="iconoOjo"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary-dc w-100 fw-semibold py-2">Iniciar sesión</button>
+        }
+
+        <p class="text-center small text-muted mt-4 mb-2">¿No tienes cuenta?</p>
+        <a href="@Url.Action("Registro", "DentaCare")" class="btn btn-outline-primary-dc w-100 fw-semibold">Registrarse como Doctor</a>
+    </div>
+
+    <div class="dc-auth-footer">
+        © 2026 Clínica Dental · Todos los derechos reservados
+    </div>
+</div>
+
+<script>
+    function mostrarContrasena() {
+        var campo = document.getElementById("campoContrasena");
+        var icono = document.getElementById("iconoOjo");
+        if (campo.type === "password") {
+            campo.type = "text";
+            icono.className = "bi bi-eye-slash";
+        } else {
+            campo.type = "password";
+            icono.className = "bi bi-eye";
+        }
+    }
+</script>

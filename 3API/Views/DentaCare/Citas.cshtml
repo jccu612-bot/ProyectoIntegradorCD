@@ -1,0 +1,39 @@
+@model List<_3API.Models.Cita>
+@{
+    ViewBag.Title = "Citas";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="fw-bold h3 mb-0">Citas</h1>
+    <a href="@Url.Action("NuevaCita", "DentaCare")" class="btn btn-primary-dc fw-semibold">
+        <i class="bi bi-calendar-plus"></i> Nueva Cita
+    </a>
+</div>
+
+<div class="dc-card">
+    <table class="table table-dc mb-0 align-middle">
+        <thead>
+            <tr>
+                <th>Paciente</th>
+                <th>Doctor</th>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Tipo</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <td class="small">@c.Paciente</td>
+                    <td class="small">@c.Doctor</td>
+                    <td class="small">@c.Fecha</td>
+                    <td class="small">@c.Hora</td>
+                    <td class="small">@c.Tipo</td>
+                    <td><span class="badge @c.EstadoClaseCss()">@c.EstadoTexto()</span></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

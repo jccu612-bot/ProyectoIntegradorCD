@@ -1,0 +1,70 @@
+@{
+    ViewBag.Title = "Registro de Doctor";
+}
+
+<div class="dc-auth-bg">
+    <div class="dc-auth-brand">
+        <div class="dc-logo"><i class="bi bi-heart-pulse"></i></div>
+        <h1>Clinica Dental</h1>
+        <p>Sistema de Gestión de Citas</p>
+    </div>
+
+    <div>
+        <a href="@Url.Action("Login", "DentaCare")" class="dc-back-btn mb-2 d-inline-flex">
+            <i class="bi bi-arrow-left"></i>
+        </a>
+    </div>
+
+    <div class="dc-auth-card">
+        <div class="d-flex justify-content-between align-items-start mb-4">
+            <div>
+                <h2 class="h5 fw-bold mb-1">Registrarse como Doctor</h2>
+                <p class="text-muted small mb-0">Crea tu cuenta de administrador</p>
+            </div>
+            <div class="dc-quick-icon" style="width:38px;height:38px;background:var(--secondary); color:var(--primary); margin:0;">
+                <i class="bi bi-person-plus"></i>
+            </div>
+        </div>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger py-2 small">@ViewBag.Error</div>
+        }
+
+        @using (Html.BeginForm("Registro", "DentaCare", FormMethod.Post))
+        {
+            <div class="mb-3">
+                <label class="form-label small text-uppercase fw-semibold" style="font-size:.72rem;">Nombre completo</label>
+                <input type="text" name="nombre" class="form-control" placeholder="Dra. Nombre Apellido" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label small text-uppercase fw-semibold" style="font-size:.72rem;">Especialidad</label>
+                <input type="text" name="especialidad" class="form-control" placeholder="Ortodoncia, Endodoncia..." />
+            </div>
+            <div class="mb-3">
+                <label class="form-label small text-uppercase fw-semibold" style="font-size:.72rem;">Correo electrónico</label>
+                <div class="dc-input-icon">
+                    <i class="bi bi-envelope"></i>
+                    <input type="email" name="correo" class="form-control" placeholder="doctora@clinica.mx" required />
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label small text-uppercase fw-semibold" style="font-size:.72rem;">Contraseña</label>
+                <div class="dc-input-icon">
+                    <i class="bi bi-lock"></i>
+                    <input type="password" name="contrasena" class="form-control" placeholder="••••" required />
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary-dc w-100 fw-semibold py-2">Crear cuenta</button>
+        }
+
+        <p class="text-center small text-muted mt-4 mb-0">
+            ¿Ya tienes cuenta? <a href="@Url.Action("Login", "DentaCare")">Inicia sesión</a>
+        </p>
+    </div>
+
+    <div class="dc-auth-footer">
+        © 2026 Clínica Dental · Todos los derechos reservados
+    </div>
+</div>
